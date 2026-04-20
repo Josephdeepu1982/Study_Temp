@@ -1,4 +1,9 @@
-import { createUser, findUserByEmail, toSafeUser } from "../models/userModel.js";
+import {
+  createUser,
+  findUserByEmail,
+  toSafeUser,
+  verifyUserCredentials,
+} from "../models/userModel.js";
 
 async function signup(req, res) {
   try {
@@ -44,8 +49,9 @@ async function login(req, res) {
     }
 
     const user = await findUserByEmail(email);
+    const isValidPassword = user ? await verifyUserCredentials(email, password) : false;
 
-    if (!user || user.password !== password) {
+    if (!user || !isValidPassword) {
       return res.status(401).json({
         message: "Invalid email or password",
       });

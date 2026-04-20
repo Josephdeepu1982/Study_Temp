@@ -11,6 +11,7 @@
   "license": "ISC",
   "description": "Follow Along Udemy Course",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "express": "^4.21.2",
     "sqlite": "^5.1.1",
     "sqlite3": "^6.0.1"
