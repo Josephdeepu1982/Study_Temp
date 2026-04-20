@@ -1,26 +1,33 @@
-const users = [];
-let nextUserId = 1;
+import { getDb } from "../config/db.js";
 
-// In-memory user model placeholder until a real database layer is added.
-function createUser({ name, email, password }) {
-  const user = {
-    id: nextUserId++,
+async function createUser({ name, email, password }) {
+  const db = await getDb();
+  const normalizedEmail = email.toLowerCase();
+
+  const result = await db.run(
+    "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
+    [name, normalizedEmail, password]
+  );
+
+  return {
+    id: result.lastID,
     name,
-    email: email.toLowerCase(),
+    email: normalizedEmail,
     password,
   };
-
-  users.push(user);
-  return user;
 }
 
-function findUserByEmail(email) {
-  return users.find((user) => user.email === email.toLowerCase());
+async function findUserByEmail(email) {
+  const db = await getDb();
+
+  return db.get("SELECT id, name, email, password FROM users WHERE email = ?", [
+    email.toLowerCase(),
+  ]);
 }
 
-//The object returned by toSafeUser() is a cleaned-up version of the user that is safe to send to the frontend.
+// The object returned by toSafeUser() is safe to send in API responses.
 function toSafeUser(user) {
-  return { //returns a safe user object without the password
+  return {
     id: user.id,
     name: user.name,
     email: user.email,
