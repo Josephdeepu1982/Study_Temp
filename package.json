@@ -4,7 +4,6 @@
   "main": "app.js",
   "type": "module",
   "scripts": {
-    
     "dev": "nodemon app.js"
   },
   "keywords": [],
@@ -12,10 +11,11 @@
   "license": "ISC",
   "description": "Follow Along Udemy Course",
   "dependencies": {
-    "express": "^4.21.2"},
+    "express": "^4.21.2",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^6.0.1"
+  },
   "devDependencies": {
     "nodemon": "^3.1.9"
   }
-
 }
-
